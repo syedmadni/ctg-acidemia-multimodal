@@ -1,0 +1,62 @@
+{
+ "protocol": "review/PROTOCOL_REVIEW.md",
+ "protocol_sha256": "dca5cca2c81a1540f3e95a7b8783e615563814ba551a45274f49eb19fa614600",
+ "note": "Query strings are copied verbatim from the protocol (extracted programmatically from the backtick spans of the section 3 table). Source cells are quoted in 'protocol_cell'.",
+ "queries": [
+  {
+   "source": "pubmed",
+   "how": "E-utilities API (esearch db=pubmed, then efetch)",
+   "query": "(\"CTU-UHB\"[tiab] OR \"CTU UHB\"[tiab] OR \"ctu-uhb-ctgdb\" OR (\"Czech Technical University\"[tiab] AND \"Brno\"[tiab]) OR (\"intrapartum\"[tiab] AND \"cardiotocograph*\"[tiab] AND (\"open access database\"[tiab] OR \"public database\"[tiab] OR PhysioNet[tiab])))",
+   "protocol_source": "review/PROTOCOL_REVIEW.md, section 3, table row line 49 (sha256 dca5cca2c81a1540f3e95a7b8783e615563814ba551a45274f49eb19fa614600)",
+   "protocol_cell": "| PubMed | E-utilities API | `(\"CTU-UHB\"[tiab] OR \"CTU UHB\"[tiab] OR \"ctu-uhb-ctgdb\" OR (\"Czech Technical University\"[tiab] AND \"Brno\"[tiab]) OR (\"intrapartum\"[tiab] AND \"cardiotocograph*\"[tiab] AND (\"open access database\"[tiab] OR \"public database\"[tiab] OR PhysioNet[tiab])))` |"
+  },
+  {
+   "source": "europepmc",
+   "how": "Europe PMC REST API search (all fields, including full text; includes preprints such as medRxiv and bioRxiv)",
+   "query": "\"CTU-UHB\" OR \"CTU UHB\" OR \"ctu-uhb-ctgdb\"",
+   "protocol_source": "review/PROTOCOL_REVIEW.md, section 3, table row line 50 (sha256 dca5cca2c81a1540f3e95a7b8783e615563814ba551a45274f49eb19fa614600)",
+   "protocol_cell": "| Europe PMC (includes medRxiv, bioRxiv and full-text search) | REST API | `\"CTU-UHB\" OR \"CTU UHB\" OR \"ctu-uhb-ctgdb\"`, full text |"
+  },
+  {
+   "source": "arxiv",
+   "how": "arXiv API (export.arxiv.org/api/query, search_query)",
+   "query": "all:\"CTU-UHB\" OR all:\"CTU UHB\" OR (all:cardiotocography AND all:intrapartum)",
+   "protocol_source": "review/PROTOCOL_REVIEW.md, section 3, table row line 51 (sha256 dca5cca2c81a1540f3e95a7b8783e615563814ba551a45274f49eb19fa614600)",
+   "protocol_cell": "| arXiv | API | `all:\"CTU-UHB\" OR all:\"CTU UHB\" OR (all:cardiotocography AND all:intrapartum)` |"
+  },
+  {
+   "source": "openalex_citing",
+   "how": "OpenAlex API: works citing (a1) Chudacek et al. 2014, BMC Pregnancy Childbirth 14:16, and (a2) the PhysioNet dataset record doi:10.13026/C22013 (filter cites:<OpenAlex work id>)",
+   "query": {
+    "cites_doi": [
+     "10.1186/1471-2393-14-16",
+     "10.13026/C22013"
+    ]
+   },
+   "protocol_source": "review/PROTOCOL_REVIEW.md, section 3, table row line 52 (sha256 dca5cca2c81a1540f3e95a7b8783e615563814ba551a45274f49eb19fa614600)",
+   "protocol_cell": "| OpenAlex | API | (a) every work citing the database papers: Chudáček et al. 2014, *BMC Pregnancy Childbirth* 14:16, and the PhysioNet dataset record (doi:10.13026/C22013); (b) title/abstract search for \"CTU-UHB\" |",
+   "doi_note": "The protocol names the paper by citation (Chudacek et al. 2014, BMC Pregnancy Childbirth 14:16); its DOI 10.1186/1471-2393-14-16 resolves in OpenAlex to 'Open access intrapartum CTG database' (W2171630164), checked 2026-12-07."
+  },
+  {
+   "source": "openalex_search",
+   "how": "OpenAlex API: title/abstract search (filter title_and_abstract.search)",
+   "query": "CTU-UHB",
+   "protocol_source": "review/PROTOCOL_REVIEW.md, section 3, table row line 52 (sha256 dca5cca2c81a1540f3e95a7b8783e615563814ba551a45274f49eb19fa614600)",
+   "protocol_cell": "| OpenAlex | API | (a) every work citing the database papers: Chudáček et al. 2014, *BMC Pregnancy Childbirth* 14:16, and the PhysioNet dataset record (doi:10.13026/C22013); (b) title/abstract search for \"CTU-UHB\" |"
+  },
+  {
+   "source": "scopus",
+   "how": "Run by the authors through university access; exported as CSV to review/raw/scopus.csv",
+   "query": "TITLE-ABS-KEY(\"CTU-UHB\" OR \"CTU UHB\" OR (\"intrapartum\" AND \"cardiotocograph*\" AND (\"database\" OR \"dataset\")))",
+   "protocol_source": "review/PROTOCOL_REVIEW.md, section 3, table row line 53 (sha256 dca5cca2c81a1540f3e95a7b8783e615563814ba551a45274f49eb19fa614600)",
+   "protocol_cell": "| Scopus and IEEE Xplore | Run by the authors through university access, exported as CSV/RIS | `TITLE-ABS-KEY(\"CTU-UHB\" OR \"CTU UHB\" OR (\"intrapartum\" AND \"cardiotocograph*\" AND (\"database\" OR \"dataset\")))`; IEEE: `(\"All Metadata\":\"CTU-UHB\") OR (\"All Metadata\":\"CTU UHB\") OR ((\"All Metadata\":cardiotocography) AND (\"All Metadata\":intrapartum))` |"
+  },
+  {
+   "source": "ieee",
+   "how": "Run by the authors through university access; exported as CSV to review/raw/ieee.csv",
+   "query": "(\"All Metadata\":\"CTU-UHB\") OR (\"All Metadata\":\"CTU UHB\") OR ((\"All Metadata\":cardiotocography) AND (\"All Metadata\":intrapartum))",
+   "protocol_source": "review/PROTOCOL_REVIEW.md, section 3, table row line 53 (sha256 dca5cca2c81a1540f3e95a7b8783e615563814ba551a45274f49eb19fa614600)",
+   "protocol_cell": "| Scopus and IEEE Xplore | Run by the authors through university access, exported as CSV/RIS | `TITLE-ABS-KEY(\"CTU-UHB\" OR \"CTU UHB\" OR (\"intrapartum\" AND \"cardiotocograph*\" AND (\"database\" OR \"dataset\")))`; IEEE: `(\"All Metadata\":\"CTU-UHB\") OR (\"All Metadata\":\"CTU UHB\") OR ((\"All Metadata\":cardiotocography) AND (\"All Metadata\":intrapartum))` |"
+  }
+ ]
+}
